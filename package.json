@@ -1,0 +1,30 @@
+{
+  "name": "avorria-fm",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "gate:weight": "grep -rnE \"font-(thin|normal|medium|semibold|bold|extrabold|black)\\b|fontWeight|font-weight:\\s*([4-9]00|bold)\" src || echo 'weight gate clean'",
+    "gate:copy": "grep -rniE \"leverage|seamless|empower|unlock|robust|actionable|data-driven|solutions|testament|landscape|delve|elevate|cutting-edge|world-class|next-level|game-changer|—\" src || echo 'copy gate clean'"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@supabase/supabase-js": "^2.49.1",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.11",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.8.0"
+  }
+}

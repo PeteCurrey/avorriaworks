@@ -1,0 +1,82 @@
+/* ---- Page opener ---- */
+.opener { position: relative; padding-top: calc(var(--av-nav-h) + clamp(4rem, 9vw, 8rem)); }
+.openerInner { position: relative; z-index: 2; max-width: 56rem; }
+.kicker { margin-bottom: 1.25rem; }
+
+.openerMedia {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
+}
+.openerMedia img { width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+.openerMedia::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, var(--av-abyss) 18%, color-mix(in srgb, var(--av-abyss) 72%, transparent) 54%, transparent 86%);
+}
+
+/* ---- Section head ---- */
+.head { max-width: 58rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* ---- Grids ---- */
+.two, .three, .four { display: grid; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 48rem) { .two { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 52rem) { .three { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 72rem) { .three { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 48rem) { .four { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 76rem) { .four { grid-template-columns: repeat(4, 1fr); } }
+
+.cardTitle { font-size: 1.125rem; font-weight: 300; margin: 0 0 0.75rem; letter-spacing: -0.005em; }
+.cardBody { color: var(--av-mist); font-size: 0.9375rem; line-height: 1.7; margin: 0; }
+
+/* ---- Detail block: a surface or an agent, given room ---- */
+.detail {
+  display: grid; gap: clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(2rem, 4vw, 3.25rem) 0;
+  border-top: 1px solid color-mix(in srgb, var(--av-ivory) 8%, transparent);
+}
+@media (min-width: 60rem) { .detail { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); } }
+.detailName {
+  font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--av-electric-blue); margin: 0 0 0.75rem; font-weight: 300;
+}
+.detailTitle { font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.875rem); font-weight: 200; letter-spacing: -0.015em; margin: 0; line-height: 1.25; }
+.detailBody { color: var(--av-mist); font-size: 1rem; line-height: 1.75; margin: 0 0 1.5rem; max-width: 42rem; }
+
+.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+@media (min-width: 40rem) { .points { grid-template-columns: repeat(2, 1fr); } }
+.points li {
+  color: var(--av-mist); font-size: 0.875rem; line-height: 1.55;
+  padding-left: 1.125rem; position: relative;
+}
+.points li::before {
+  content: ''; position: absolute; left: 0; top: 0.62em;
+  width: 7px; height: 1px; background: var(--av-electric-blue);
+}
+
+.approval {
+  margin: 1.25rem 0 0; padding-left: 1.125rem; max-width: 42rem;
+  border-left: 1px solid color-mix(in srgb, var(--av-electric-blue) 40%, transparent);
+  color: var(--av-graphite); font-size: 0.875rem; line-height: 1.65;
+}
+
+/* ---- Prose ---- */
+.prose { color: var(--av-mist); font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); line-height: 1.8; max-width: 46rem; margin: 0; }
+
+/* ---- Stage rows ---- */
+.stages { list-style: none; padding: 0; margin: 0; }
+.stageRow {
+  display: grid; gap: 0.5rem 2rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-top: 1px solid color-mix(in srgb, var(--av-ivory) 8%, transparent);
+}
+@media (min-width: 52rem) { .stageRow { grid-template-columns: 8rem minmax(0, 16rem) minmax(0, 1fr); align-items: start; } }
+.stageWhen { color: var(--av-graphite); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 0.3em; }
+
+/* ---- FAQ ---- */
+.faq { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; max-width: 52rem; }
+.faqQ { font-size: 1.0625rem; font-weight: 300; margin: 0 0 0.5rem; line-height: 1.45; }
+.faqA { color: var(--av-mist); font-size: 0.9375rem; line-height: 1.75; margin: 0; }
+
+/* ---- Closing CTA ---- */
+.cta { text-align: left; }
+.ctaHeading { margin-bottom: 1.25rem; }
+.ctaBody { color: var(--av-mist); font-size: 1.0625rem; line-height: 1.75; max-width: 42rem; margin: 0 0 2.25rem; }

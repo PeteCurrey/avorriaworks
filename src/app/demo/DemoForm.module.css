@@ -1,0 +1,40 @@
+.form { display: grid; gap: 1.5rem; max-width: 42rem; }
+@media (min-width: 40rem) { .row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+
+.field { display: grid; gap: 0.5rem; }
+.label { font-size: 0.8125rem; letter-spacing: 0.04em; color: var(--av-mist); font-weight: 300; }
+.optional { color: var(--av-graphite); }
+
+.input, .select, .textarea {
+  width: 100%; font: inherit; font-weight: 300; color: var(--av-ivory);
+  background: var(--av-panel);
+  border: 1px solid color-mix(in srgb, var(--av-ivory) 14%, transparent);
+  border-radius: 2px; padding: 0.875rem 1rem;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.textarea { min-height: 7.5rem; resize: vertical; line-height: 1.6; }
+.select { appearance: none; cursor: pointer; padding-right: 2.5rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--av-graphite) 50%), linear-gradient(135deg, var(--av-graphite) 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 1.3rem, calc(100% - 1rem) 1.3rem;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible {
+  outline: none; border-color: var(--av-electric-blue);
+  background: var(--av-raised);
+}
+.input[aria-invalid='true'], .textarea[aria-invalid='true'] { border-color: #E2806A; }
+
+.error { color: #E2806A; font-size: 0.8125rem; line-height: 1.5; }
+.pot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 0.5rem; }
+.note { color: var(--av-graphite); font-size: 0.8125rem; line-height: 1.6; }
+
+.success {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--av-raised);
+  border: 1px solid color-mix(in srgb, var(--av-electric-blue) 34%, transparent);
+  border-radius: 2px; max-width: 42rem;
+}
+.successHeading { font-size: 1.375rem; font-weight: 200; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+.successBody { color: var(--av-mist); font-size: 1rem; line-height: 1.7; margin: 0; }

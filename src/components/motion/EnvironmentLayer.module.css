@@ -1,0 +1,29 @@
+.env {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(91, 140, 255, 0.05), transparent 60%),
+    linear-gradient(180deg, var(--av-abyss) 0%, var(--av-canvas) 38%, var(--av-canvas) 100%);
+}
+.drift {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 22%, rgba(242, 238, 230, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 68% 14%, rgba(169, 178, 195, 0.45), transparent 60%),
+    radial-gradient(1.4px 1.4px at 38% 71%, rgba(91, 140, 255, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 84% 62%, rgba(242, 238, 230, 0.35), transparent 60%),
+    radial-gradient(1.1px 1.1px at 24% 48%, rgba(169, 178, 195, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 55% 88%, rgba(242, 238, 230, 0.3), transparent 60%);
+  animation: drift 96s linear -30s infinite;
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(2%, -3%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift { animation: none; }
+}

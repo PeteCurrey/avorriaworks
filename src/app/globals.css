@@ -1,0 +1,210 @@
+/* ============================================================
+   AVORRIA, Nocturne tokens (avorria-final-direction.md Part A)
+   Accent: electric blue. Dark throughout. Work Sans 200/300 only.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --av-abyss: #060A14;
+  --av-canvas: #0A1020;
+  --av-panel: #111A2E;
+  --av-raised: #17223A;
+  --av-line: rgba(169, 178, 195, 0.14);
+  --av-line-strong: rgba(169, 178, 195, 0.32);
+
+  /* Text */
+  --av-ivory: #F2EEE6;
+  --av-mist: #A9B2C3;
+  --av-graphite: #7C869A;
+
+  /* Accent */
+  --av-electric-blue: #5B8CFF;
+  --av-accent: var(--av-electric-blue);
+  --av-accent-soft: color-mix(in oklab, var(--av-accent) 22%, transparent);
+
+  /* Scrim over footage */
+  --av-scrim-rgb: 6, 10, 20;
+  --av-tshadow: 0 1px 2px rgba(6, 10, 20, 0.95), 0 3px 12px rgba(6, 10, 20, 0.78),
+    0 10px 44px rgba(6, 10, 20, 0.8);
+
+  /* Motion */
+  --av-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --av-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --av-dur-fast: 240ms;
+  --av-dur-base: 700ms;
+  --av-dur-slow: 1400ms;
+
+  /* Measure */
+  --av-gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --av-max: 1440px;
+  --av-section: clamp(6rem, 12vw, 12rem);
+  --av-nav-h: 80px;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: hidden; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--av-canvas);
+  color: var(--av-ivory);
+  font-family: var(--font-work), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+/* Never bold. Anywhere. */
+strong, b, th, h1, h2, h3, h4, h5, h6 { font-weight: 300; }
+h1 { font-weight: 200; }
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+input, textarea, select { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--av-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Pause every CSS loop on a hidden tab */
+body.paused *, body.paused *::before, body.paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---- Type scale (Part A3) ---- */
+.av-display {
+  font-weight: 200;
+  font-size: clamp(3rem, 2rem + 4.6vw, 7.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.av-h2 {
+  font-weight: 300;
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.av-h3 {
+  font-weight: 300;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.av-display + .av-lead,
+.av-h2 + .av-lead { margin-top: clamp(1.25rem, 2.5vw, 2rem); }
+
+.av-lead {
+  font-weight: 300;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--av-mist);
+  margin: 0;
+}
+.av-body { margin: 0; color: var(--av-mist); }
+.av-kicker {
+  font-weight: 300;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--av-graphite);
+  margin: 0;
+}
+.av-measure { max-width: 64ch; }
+.av-measure-tight { max-width: 46ch; }
+.av-tabular { font-variant-numeric: tabular-nums; }
+
+/* ---- Layout ---- */
+.av-shell {
+  width: 100%;
+  max-width: var(--av-max);
+  margin-inline: auto;
+  padding-inline: var(--av-gutter);
+}
+.av-section { padding-block: var(--av-section); }
+
+/* ---- Buttons ---- */
+.av-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 2px;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  transition: background-color var(--av-dur-fast) var(--av-ease-out),
+    border-color var(--av-dur-fast) var(--av-ease-out),
+    color var(--av-dur-fast) var(--av-ease-out);
+  text-shadow: none;
+}
+.av-btn-primary { background: var(--av-accent); color: #060A14; }
+.av-btn-primary:hover { background: color-mix(in oklab, var(--av-accent) 94%, white); }
+.av-btn-secondary { border: 1px solid var(--av-line-strong); color: var(--av-ivory); }
+.av-btn-secondary:hover { border-color: var(--av-ivory); background: rgba(242, 238, 230, 0.04); }
+.av-btn .av-arrow { transition: transform var(--av-dur-fast) var(--av-ease-out); }
+.av-btn:hover .av-arrow { transform: translateX(4px); }
+
+/* ---- Cards ---- */
+.av-card {
+  background: var(--av-panel);
+  border-radius: 4px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  height: 100%;
+  transition: background-color var(--av-dur-base) var(--av-ease-out),
+    box-shadow var(--av-dur-base) var(--av-ease-out);
+}
+.av-card:hover {
+  background: var(--av-raised);
+  box-shadow: inset 0 0 0 1px var(--av-accent-soft);
+}
+
+/* ---- Hairline ---- */
+.av-rule { height: 1px; background: var(--av-line); border: 0; margin: 0; }
+
+/* ---- Skip link ---- */
+.av-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-accent);
+  color: #060A14;
+}
+.av-skip:focus { left: 1rem; top: 1rem; }
+
+/* ---- Reveal (driven by ScrollTrigger.batch) ---- */
+/* Hidden only when scripting is on, so no JS still shows the whole page. */
+[data-js] [data-reveal] { opacity: 0; transform: translateY(24px); }
+[data-js] [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-js] [data-reveal] { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---- Touch targets ---- */
+@media (pointer: coarse) {
+  .av-btn { min-height: 52px; }
+  a.av-tap, button.av-tap { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+}
+
+/* Visually hidden, still read by assistive technology. */
+.av-sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}

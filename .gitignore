@@ -1,0 +1,20 @@
+# Generated
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Cinematic working files. Raw footage and review cuts never enter the repo.
+raw/
+review/
+
+# Secrets. .env.example is the template and is tracked.
+.env*
+!.env.example
+
+# Hosting
+.vercel
+
+# macOS
+.DS_Store

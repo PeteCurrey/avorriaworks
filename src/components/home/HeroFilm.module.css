@@ -1,0 +1,155 @@
+.film { position: relative; height: 800vh; }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  background: var(--av-abyss);
+}
+
+.media { position: absolute; inset: 0; }
+.poster, .video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.video { opacity: 0; transition: opacity 700ms var(--av-ease-out); transform: translateZ(0); }
+.video[data-ready='1'] { opacity: 1; }
+
+/* Layer 1 of the legibility system: global base scrim, always on */
+.baseScrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 45%,
+    rgba(6, 10, 20, 0) 35%,
+    rgba(6, 10, 20, 0.62) 100%
+  );
+}
+
+/* Text column: the measured calm region, left third, lower half */
+.bands {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* The measured calm region is the left third, lower half. Bias the block low
+     with asymmetric padding rather than bottom anchoring, so a short window can
+     never push it under the fold. */
+  align-content: center;
+  padding-inline: var(--av-gutter);
+  padding-top: calc(var(--av-nav-h) + 6rem);
+  padding-bottom: 2rem;
+}
+.bandsInner {
+  width: 100%;
+  max-width: var(--av-max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) 1fr;
+}
+
+.band {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: var(--o, 0);
+  text-shadow: var(--av-tshadow);
+  position: relative;
+}
+.band::before {
+  content: '';
+  position: absolute;
+  inset: -14% -22%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: calc(0.25 + 0.75 * var(--k, 1));
+  background: radial-gradient(
+    ellipse 74% 62% at 40% 50%,
+    rgba(6, 10, 20, 0.66) 0%,
+    rgba(6, 10, 20, 0.44) 46%,
+    rgba(6, 10, 20, 0) 76%
+  );
+}
+.bandSettle::before {
+  background: radial-gradient(
+    ellipse 80% 70% at 36% 52%,
+    rgba(6, 10, 20, 0.72) 0%,
+    rgba(6, 10, 20, 0.5) 48%,
+    rgba(6, 10, 20, 0) 78%
+  );
+}
+
+/* Masked line rise, the house default. --lk carries a beat up into the mask on
+   the way in, --xk carries it on up and out on the way out, so the beat leaving
+   and the beat arriving share the cell without printing over one another. */
+.line { display: block; overflow: clip; padding-block: 0.14em; margin-block: -0.14em; }
+.line > span {
+  display: block;
+  transform: translateY(calc(((1 - var(--lk, 1)) * 110%) - (var(--xk, 0) * 110%)));
+  will-change: transform;
+}
+
+/* Band 3: words slide into reading order, echoing the routes locking in */
+.snapWord {
+  display: inline-block;
+  opacity: var(--wk, 1);
+  transform: translateX(calc((1 - var(--wk, 1)) * -0.5em));
+}
+
+.beat { font-weight: 300; font-size: clamp(1.375rem, 0.95rem + 1.25vw, 2.25rem); line-height: 1.3; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+
+.bandSettle :global(.av-display) { font-size: clamp(2.5rem, 1.6rem + 3.1vw, 5rem); }
+.settleLead { margin-top: 1.5rem; opacity: var(--ks, 1); transform: translateY(calc((1 - var(--ks, 1)) * 18px)); }
+.settleCtas {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  opacity: var(--kb, 1);
+  transform: translateY(calc((1 - var(--kb, 1)) * 18px));
+}
+.settleCtas :global(.av-btn) { text-shadow: none; }
+
+/* Progress ring while the film streams */
+.ring { position: absolute; right: var(--av-gutter); bottom: calc(var(--av-gutter) + 1rem); opacity: 0.8; }
+.ring circle { fill: none; stroke-width: 1.5; }
+.ringTrack { stroke: var(--av-line-strong); }
+.ringFill { stroke: var(--av-accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+
+.cue {
+  position: absolute;
+  right: var(--av-gutter);
+  bottom: calc(var(--av-gutter) + 1rem);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--av-graphite);
+}
+
+/* Static route: only the settle band exists, fully composed */
+:global([data-hero-mode='still']) .film { height: auto; }
+:global([data-hero-mode='still']) .stage { position: relative; height: min(92svh, 760px); }
+:global([data-hero-mode='still']) .beatBand { display: none; }
+:global([data-hero-mode='still']) .bandSettle { opacity: 1; }
+:global([data-hero-mode='still']) .ring,
+:global([data-hero-mode='still']) .cue { display: none; }
+
+/* No JS at all: same as the static route */
+:global(html:not([data-hero-mode])) .film { height: auto; }
+:global(html:not([data-hero-mode])) .stage { position: relative; height: min(92svh, 760px); }
+:global(html:not([data-hero-mode])) .beatBand { display: none; }
+:global(html:not([data-hero-mode])) .bandSettle { opacity: 1; }
+
+/* Short desktop windows keep the scrub but lose the small overlays */
+@media (max-height: 560px) {
+  .ring, .cue { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .bandsInner { grid-template-columns: minmax(0, 1fr); }
+  .poster, .video { object-position: 58% 50%; }
+}
